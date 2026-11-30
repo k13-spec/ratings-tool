@@ -1,0 +1,30 @@
+[
+ {
+  "find": "rating:\"CRISIL AA / Stable (DB-verified; Hisar row also AA)\"",
+  "replace": "rating:\"CRISIL AA+ / Stable (upgraded 27-Nov-26, from AA; A1+ reaffirmed) ⚑ rationale\""
+ },
+ {
+  "find": "\"2024-26: stable; upgrade bias on downstream mix ⚑\"",
+  "replace": "\"2024-26: stable; upgrade bias on downstream mix\",\"27-Nov-26: CRISIL upgraded to AA+/Stable; A1+ reaffirmed ⚑ rationale\""
+ },
+ {
+  "find": "srcs:[[\"FY26 capex — Business Standard topic page\"",
+  "replace": "upd:{\"asof\":\"30-Nov-26\",\"items\":[{\"d\":\"27-Nov-26\",\"t\":\"CRISIL upgraded the long-term rating to AA+/Stable from AA/Stable, with the A1+ short-term rating reaffirmed, per the company's exchange disclosure of 27-Nov-26. ⚑ The CRISIL rationale has not yet been sighted, and the ratings DB (refreshed 22-Nov) predates the action. Tightens pricing on the steady Rs 2,000-3,000 crore annual NCD/term-loan programme.\",\"srcs\":[[\"RJ Associates (citing the Reg-30 exchange disclosure), 27-Nov-26\",\"https://www.rjassociatesmedia.com/jindal-stainless-gets-crisil-aa-rating-upgrade/\"]]}]},\n  srcs:[[\"FY26 capex — Business Standard topic page\""
+ },
+ {
+  "find": "upd:{\"asof\":\"23-Nov-26\",\"items\":[{\"d\":\"16-Nov-26\",\"t\":\"USFDA approved Pebrilzo",
+  "replace": "upd:{\"asof\":\"30-Nov-26\",\"items\":[{\"d\":\"18-Nov-26\",\"t\":\"The European Commission granted marketing authorisation for Pebrilzo (pertuzumab biosimilar) on 18-Nov-26, following the Sep-26 positive CHMP opinion — the first biosimilar approved under the EMA's tailored clinical approach, and the group's fifth oncology biosimilar approved in both Europe and the US. Keeps the Europe/UK launch on track for Q1 CY2027.\",\"srcs\":[[\"Multibagg (exchange filing summary), 18-Nov-26\",\"https://www.multibagg.ai/market-pulse/articles/biocon-pebrilzo-eu-first-approval-announcement-cmwljfxdo003h32p1rwbp2dlj\"]]},{\"d\":\"16-Nov-26\",\"t\":\"USFDA approved Pebrilzo"
+ },
+ {
+  "find": "upd:{\"asof\":\"16-Nov-26\",\"items\":[{\"d\":\"26-Oct-26\",\"t\":\"DRHP addendum filed",
+  "replace": "upd:{\"asof\":\"30-Nov-26\",\"items\":[{\"d\":\"19-Nov-26\",\"t\":\"PRISM (the renamed Oravel parent) is reported among six SEBI-approved IPOs being readied for a December 2026 launch — the largest of the group at about Rs 6,650 crore. ⚑ Press pipeline report; no dates or price band announced. A listing would start the clock on the Rs 2,512.5 crore Singapore debt repayment from the fresh issue.\",\"srcs\":[[\"IPO Ji pipeline note, 19-Nov-26\",\"https://www.ipoji.com/blog/ipos-expected-december-2026/\"]]},{\"d\":\"26-Oct-26\",\"t\":\"DRHP addendum filed"
+ },
+ {
+  "find": "upd:{\"asof\":\"12-Nov-26\",\"items\":[{\"d\":\"05-Nov-26\",\"t\":\"Q2 FY27 operations beat",
+  "replace": "upd:{\"asof\":\"30-Nov-26\",\"items\":[{\"d\":\"17-Nov-26\",\"t\":\"Raised its direct and indirect partnership interest in Prestige Vaishnaoi Projects to 42.83% from 38.24% for Rs 110.93 crore in cash (completed 17-Nov-26) — small, but another bolt-on while the Rs 2,000 crore NCD remains unplaced.\",\"srcs\":[[\"Multibagg (exchange filing summary), 17-Nov-26\",\"https://www.multibagg.ai/market-pulse/articles/prestige-estates-vaishnaoi-stake-increase-announcement-cmwkqjtrx00042nmu7irxxg0x\"]]},{\"d\":\"05-Nov-26\",\"t\":\"Q2 FY27 operations beat"
+ },
+ {
+  "find": "<details style=\"margin-top:10px\" open><summary style=\"cursor:pointer;font-weight:700;color:var(--indigo-dark)\">News refresh — 23 Nov 2026 (news-refresh mode)</summary>",
+  "replace": "<details style=\"margin-top:10px\" open><summary style=\"cursor:pointer;font-weight:700;color:var(--indigo-dark)\">News refresh — 30 Nov 2026 (news-refresh mode)</summary><div style=\"font-size:13px;color:var(--muted);margin-top:8px\"><p><b>No new ideas; no demotions.</b> A quiet week (24–30 Nov) for the covered names: no new bond or NCD prints, M&A closings or IPO milestones were found for any carded name in the window, with issuance attention on the early-December MPC.</p><p><b>Rating actions (1):</b> <b>Jindal Stainless</b> — CRISIL upgraded the long-term rating to AA+/Stable from AA/Stable, with the A1+ short-term rating reaffirmed, per the company's exchange disclosure of 27-Nov-26 ⚑ rationale not sighted; the ratings DB (refreshed 22-Nov) predates the action and should record it on the 7-Dec refresh. Elsewhere the 17–18 Nov DB rows on covered names are reaffirmations only (Genus metering SPVs ICRA AA−/Stable; ACME Aklera ICRA AA−/Stable; APSEZ ICRA AAA/Stable and AEL ICRA AA/Stable on group names).</p><p><b>Catch-ups from the prior window (3):</b> <b>Biocon Biologics</b> — the European Commission granted marketing authorisation for Pebrilzo (pertuzumab biosimilar) on 18-Nov-26, the first biosimilar cleared under the EMA's tailored clinical approach; Europe/UK launch stays on track for Q1 CY2027. <b>OYO</b> — PRISM is reported among six SEBI-approved IPOs being readied for a December 2026 launch ⚑ pipeline report, no dates or price band. <b>Prestige Estates</b> — raised its partnership interest in Prestige Vaishnaoi Projects to 42.83% (from 38.24%) for Rs 110.93 crore, completed 17-Nov-26.</p><p><b>Still open:</b> Apollo Tyres' 13-Nov Rs 1,000 crore NCD approval — no allotment; Prestige's Rs 2,000 crore NCD unplaced; Birla Corporation's Rs 2,500 crore programme — no print; Tata Steel's Rs 2,700 crore Mar-27 refi unexecuted; AGEL offshore package — no print; HCCH IPO awaits SEBI; Persistent's ICRA watch unresolved; Iveco squeeze-out timetable awaited; Sun Pharma Assam agency commentary pending; ABRen's watch resolution rests on the Solenergi/Sprng completion due on or before 31-Dec-26.</p></div></details>\n    <details style=\"margin-top:10px\"><summary style=\"cursor:pointer;font-weight:700;color:var(--indigo-dark)\">News refresh — 23 Nov 2026 (news-refresh mode)</summary>"
+ }
+]
