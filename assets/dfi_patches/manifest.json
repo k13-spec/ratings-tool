@@ -1,8 +1,9 @@
 {
- "compiled": "2026-12-14",
+ "compiled": "2026-12-21",
  "series": [
-  "patch_001.json"
+  "patch_001.json",
+  "patch_002.json"
  ],
- "target_sha256": "f502afa2f5f4cfa1184b53f9a100604c2496e6a8d9f99430e8766eae4ce33e13",
- "note": "Weekly news refresh 14-Dec-26: OYO IPO opened 11-Dec (upd + event 7.5->8); Vedanta VISL amalgamation + dividend pledge; AGEL 410 MW PPAs + Khavda BESS 10.14 GWh; Genus Power customs penalty 10-Dec; IRB Nov toll +17%; 14-Dec news block (Titan/AEL NCDs, UPL EGM)."
+ "target_sha256": "bd1c22c1c2a69c161e40c6fc51c35dab91994c791eba649abd4d9c72396c0ad8",
+ "note": "Weekly news refresh 21-Dec-26: OYO/PRISM listed 18-Dec at Rs 13.50 (+3.85%); Sun Pharma completed Organon 11-Dec (bridge take-out live); UPL Upswing swap + 4-Jan EGM agenda resolved; AEL NCD closed 3.66x; PSU-led issuance surge; fix Persistent triggers key (acquisition->acq)."
 }
