@@ -55,7 +55,15 @@ ICRA_DISCOVER_SLICE = 150     # companies ADDED per run (not pages fetched)
 ICRA_DISCOVER_BUDGET_S = 20 * 60
 INDIA_RATINGS_BUDGET_S = 200 * 60
 CARE_REFRESH_SLICE = 200      # stale CARE Edge companies re-verified per run
-CARE_DISCOVER_SLICE = 15      # rotating aa..zz prefixes per run
+CARE_DISCOVER_SLICE = 15      # rotating aa..zz prefixes per run (fallback floor)
+# 2026-12-23: the workflow's CARE step is killed at 45m. The discover slice now
+# takes whatever wall clock is left of this budget instead of a fixed 15
+# prefixes — at 15/run the rotation had covered only ~75 of 676 prefixes
+# (checkpoint 'cw') since the 5-Oct overhaul, i.e. full CareEdge name coverage
+# was ~20 months away. The 5-minute margin lets the slice finish cleanly
+# (checkpoint staged) instead of being killed by the step timeout, which would
+# also mark the step FAILED and page the pipeline monitor.
+CARE_STEP_BUDGET_S = 40 * 60
 
 # ------------------------------------------------------------------ #
 # Logging setup                                                        #
@@ -318,13 +326,15 @@ def run_care_edge_financials(limit=None) -> dict:
     return result
 
 
-def run_care_edge_discover(limit=None) -> dict:
+def run_care_edge_discover(limit=None, max_seconds=None) -> dict:
     logger.info("=" * 60)
-    logger.info("Starting CareEdge discover scraper%s", f" (limit={limit})" if limit else "")
+    logger.info("Starting CareEdge discover scraper%s%s",
+                f" (limit={limit})" if limit else "",
+                f" (budget={max_seconds}s)" if max_seconds else "")
     logger.info("=" * 60)
     from scrapers.care_edge import run_discover
     t0 = time.time()
-    result = run_discover(limit=limit)
+    result = run_discover(limit=limit, max_seconds=max_seconds)
     elapsed = time.time() - t0
     logger.info("CareEdge discover done in %.1fs: %s", elapsed, ", ".join(f"{k}={v}" for k, v in result.items()))
     return result
@@ -481,6 +491,7 @@ def main():
             all_results["CRISIL-Financials"] = run_crisil_financials(limit=args.limit)
 
         if care_edge:
+            t_care = time.time()
             all_results["CareEdge"] = run_care_edge(limit=args.limit)
             # 2026-10-05: staleness + coverage side-passes. run() above only
             # ADDS ratings to companies that have none — these keep the
@@ -490,8 +501,16 @@ def main():
             except Exception as exc:
                 logger.error("CareEdge refresh failed (non-fatal): %s", exc)
             try:
-                all_results["CareEdge-Discover-Slice"] = run_care_edge_discover(
-                    limit=CARE_DISCOVER_SLICE)
+                # 2026-12-23: budget-based discover slice — spend what is left
+                # of the CARE step window on the prefix rotation; fall back to
+                # the old fixed slice when the earlier passes ate the window.
+                remaining = CARE_STEP_BUDGET_S - int(time.time() - t_care)
+                if remaining > 300:
+                    all_results["CareEdge-Discover-Slice"] = run_care_edge_discover(
+                        max_seconds=remaining)
+                else:
+                    all_results["CareEdge-Discover-Slice"] = run_care_edge_discover(
+                        limit=CARE_DISCOVER_SLICE)
             except Exception as exc:
                 logger.error("CareEdge discover slice failed (non-fatal): %s", exc)
 
@@ -583,3 +602,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
