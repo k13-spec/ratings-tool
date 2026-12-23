@@ -665,13 +665,16 @@ def run_financials(conn=None, limit: int = None) -> dict:
     return stats
 
 
-def run_discover(conn=None, limit: int = None) -> dict:
+def run_discover(conn=None, limit: int = None, max_seconds: int = None) -> dict:
     """
     Alphabetical prefix search (aa, ab, ..., zz) to discover companies on CareEdge
     that are not yet in the DB.  For each new company found, adds it with rating +
     brief financials extracted from the most recent press release PDF.
 
     limit controls the number of 2-letter prefixes searched (max 676).
+    max_seconds (2026-12-23) caps the wall clock instead: the sweep stops
+    cleanly at the deadline and, because the checkpoint is written after
+    every prefix, the next run resumes exactly where this one stopped.
 
     2026-10-05: prefixes now ROTATE across runs via
     data/care_discover_checkpoint.txt. Previously a limited run always
@@ -705,13 +708,25 @@ def run_discover(conn=None, limit: int = None) -> dict:
         "ratings_added": 0, "financials_added": 0, "errors": 0,
     }
     seen_ce_names: set = set()
+    deadline = (time.time() + max_seconds) if max_seconds else None
 
+    ran_out_mid_prefix = False
     for query in tqdm(queries, desc="CareEdge Discover", unit="prefix"):
+        if deadline and time.time() >= deadline:
+            logger.info("CareEdge discover: wall-clock budget (%ds) reached before "
+                        "prefix %r; rotation resumes there next run", max_seconds, query)
+            break
         try:
             results = _search_companies(session, query)
             stats["queries"] += 1
 
             for ce_result in results:
+                if deadline and time.time() >= deadline:
+                    # Mid-prefix stop: do NOT checkpoint this prefix, so the
+                    # next run redoes it (cheap — companies already added are
+                    # skipped by the DB existence check below).
+                    ran_out_mid_prefix = True
+                    break
                 ce_name = ce_result.get("CompanyName", "").strip()
                 if not ce_name or ce_name in seen_ce_names:
                     continue
@@ -743,6 +758,11 @@ def run_discover(conn=None, limit: int = None) -> dict:
         except Exception as exc:
             logger.error("CE discover error for query=%r: %s", query, exc)
             stats["errors"] += 1
+
+        if ran_out_mid_prefix:
+            logger.info("CareEdge discover: budget reached inside prefix %r; "
+                        "it is left un-checkpointed and is redone next run", query)
+            break
 
         # Persist + stage rotation checkpoint after every prefix
         try:
@@ -893,3 +913,4 @@ def run_refresh(conn=None, limit: int = None, max_age_days: int = 183,
     _save_refresh_state(state)
     logger.info("CareEdge refresh done: %s", stats)
     return stats
+
